@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<link rel="stylesheet" href="favicon.ico" type="image">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JustMuzic 🎧</title>
+    <style>
+        :root {
+            --bg: #0b0e1a;
+            --panel: #15182a;
+            --panel-2: #1d2040;
+            --text: #f5f7fa;
+            --muted: #b5bcd2;
+            --accent: #7dd3fc;
+            --accent-2: #c084fc;
+            --border: #272c4a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+        .logo {
+            width: 40px;
+            height: 40px;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu;
+            background: radial-gradient(1200px 800px at 10% 10%, #151936 0%, var(--bg) 60%);
+            color: var(--text);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+            background: rgba(15, 18, 32, .6);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 16px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: 1px;
+            color: var(--accent);
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 16px;
+            padding: 16px;
+            max-width: 1200px;
+            margin: 12px auto 40px;
+        }
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: linear-gradient(180deg, var(--panel), var(--panel-2));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 16px;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(0, 0, 0, .15);
+        }
+
+        .card .content {
+            padding: 12px;
+        }
+
+
+        /* Spotify section */
+        contain {
+            .spotify-bg {
+                background: url('https://images.unsplash.com/photo-1615474208081-d4c8f4cefb16?auto=format&fit=crop&w=1200&q=80') no-repeat center center / cover;
+                background-attachment: scroll;
+                border-radius: 12px;
+                padding: 16px;
+                backfround-image: url(hero-bg.jpg);
+            }
+
+            contain {
+                display: flex order: 1px;
+            }
+
+        }
+
+        .spotify-controls {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, .4);
+            color: var(--text);
+            padding: 10px 12px;
+            border-radius: 12px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        iframe {
+            width: 100%;
+            border: 0;
+            border-radius: 12px;
+        }
+
+        /* Game section */
+        .game-bg {
+            background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80') no-repeat center center / cover;
+            background-attachment: fixed;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        #gameCanvas {
+            width: 100%;
+            height: 360px;
+            display: block;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #000;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 12px;
+            padding: 22px 0 30px;
+        }
+
+        .btn {
+            appearance: none;
+            border: 1px solid var(--border);
+            background: linear-gradient(180deg, var(--panel), var(--panel-2));
+            color: var(--text);
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform .05s ease, border-color .2s ease;
+        }
+
+        .btn:hover {
+            border-color: var(--accent);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>JustMuzic 🎧</h1>
+        <div class="sub">Enjoy Spotify while gaming — with multi-Bluetooth support.</div>
+    </header>
+
+    <main class="grid">
+        <!-- Spotify window -->
+        <section class="card spotify-bg">
+            <h2>🎵 Spotify Player</h2>
+            <div class="content">
+                <div class="spotify-controls">
+                    <input id="spotifyUrl" type="text" placeholder="Paste Spotify playlist link..." />
+                    <button id="loadSpotifyBtn" class="btn">Load</button>
+                </div>
+                <div id="spotifyError" class="sub" style="color:#ffb4b4; display:none;">Please paste a valid Spotify
+                    <b>playlist</b> link.</div>
+                <iframe id="spotifyFrame" src=""
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+            </div>
+        </section>
+
+        <!-- Mini Mario Game -->
+        <section class="card game-bg">
+            <h2>🎮 Mini Mario</h2>
+            <div class="content">
+                <canvas id="gameCanvas" width="720" height="360"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2025 JustMuzic — Built for music + gaming fun 🎮🎧
+    </footer>
+
+    <script>
+        // =========================
+        // Spotify Embed Loader
+        // =========================
+        const spotifyUrlInput = document.getElementById('spotifyUrl');
+        const loadSpotifyBtn = document.getElementById('loadSpotifyBtn');
+        const spotifyFrame = document.getElementById('spotifyFrame');
+        const spotifyError = document.getElementById('spotifyError');
+
+        function toSpotifyEmbed(url) {
+            try {
+                const u = new URL(url);
+                const parts = u.pathname.split('/').filter(Boolean);
+                if (u.hostname.includes('open.spotify.com') && parts[0] === 'playlist' && parts[1]) {
+                    const id = parts[1];
+                    return `https://open.spotify.com/embed/playlist/${id}`;
+                }
+            } catch (e) { }
+            return null;
+        }
+
+        loadSpotifyBtn.addEventListener('click', () => {
+            const embed = toSpotifyEmbed(spotifyUrlInput.value.trim());
+            if (!embed) {
+                spotifyError.style.display = 'block';
+                spotifyFrame.src = '';
+                return;
+            }
+            spotifyError.style.display = 'none';
+            spotifyFrame.src = embed;
+        });
+
+        // =========================
+        // Mini Mario Game (Basic Platformer)
+        // =========================
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const gravity = 0.6;
+        const keys = {};
+
+        const mario = { x: 50, y: 300, w: 32, h: 32, dy: 0, jumping: false };
+        const groundHeight = 40;
+
+        const platforms = [
+            { x: 0, y: canvas.height - groundHeight, w: canvas.width, h: groundHeight },
+            { x: 250, y: 260, w: 100, h: 10 },
+            { x: 450, y: 200, w: 120, h: 10 }
+        ];
+
+        addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
+        addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
+
+        function updateMario() {
+            if ((keys['arrowright'] || keys['d']) && mario.x + mario.w < canvas.width) mario.x += 4;
+            if ((keys['arrowleft'] || keys['a']) && mario.x > 0) mario.x -= 4;
+
+            if ((keys[' '] || keys['arrowup'] || keys['w']) && !mario.jumping) {
+                mario.dy = -12;
+                mario.jumping = true;
+            }
+
+            mario.dy += gravity;
+            mario.y += mario.dy;
+
+            // collision detection
+            platforms.forEach(p => {
+                if (
+                    mario.x < p.x + p.w &&
+                    mario.x + mario.w > p.x &&
+                    mario.y + mario.h < p.y + mario.dy &&
+                    mario.y + mario.h + mario.dy >= p.y
+                ) {
+                    mario.dy = 0;
+                    mario.y = p.y - mario.h;
+                    mario.jumping = false;
+                }
+            });
+
+            // ground collision
+            if (mario.y + mario.h > canvas.height - groundHeight) {
+                mario.y = canvas.height - groundHeight - mario.h;
+                mario.dy = 0;
+                mario.jumping = false;
+            }
+        }
+
+        function drawMario() {
+            ctx.fillStyle = 'red';
+            ctx.fillRect(mario.x, mario.y, mario.w, mario.h);
+        }
+
+        function drawPlatforms() {
+            ctx.fillStyle = '#444';
+            platforms.forEach(p => ctx.fillRect(p.x, p.y, p.w, p.h));
+        }
+
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawPlatforms();
+            updateMario();
+            drawMario();
+            requestAnimationFrame(gameLoop);
+        }
+
+        gameLoop();
+    </script>
+</body>
+
+</html>
